@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bank Exam Quiz</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+}
+
+/* ========================= */
+/* TIMER AREA */
+/* ========================= */
+
+#timer-container{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#f4f6f9;
+    padding-bottom:10px;
+}
+
+#timer{
+    background:#222;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.timer-buttons{
+    text-align:center;
+}
+
+#pauseBtn,
+#resumeBtn{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    margin:5px;
+}
+
+#pauseBtn{
+    background:#ff9800;
+    color:white;
+}
+
+#resumeBtn{
+    background:#28a745;
+    color:white;
+}
+
+.question{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.question h3{
+    margin-bottom:15px;
+}
+
+.option{
+    display:block;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.option:hover{
+    background:#f0f0f0;
+}
+
+.selected{
+    background:#cfe2ff;
+    border:2px solid #0d6efd;
+}
+
+.mark-btn{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#ff9800;
+    color:white;
+}
+
+.marked{
+    background:#ffcc80 !important;
+}
+
+.review-marked{
+    background:#e0e0e0 !important;
+    border:2px solid #9e9e9e;
+}
+
+.clear-btn{
+    margin-top:10px;
+    margin-left:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#dc3545;
+    color:white;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#28a745;
+    color:white;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+.result-box{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.review-btn{
+    padding:12px 20px;
+    margin-top:20px;
+    border:none;
+    border-radius:10px;
+    background:#007bff;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.review-question{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.correct{
+    color:green;
+    font-weight:bold;
+}
+
+.wrong{
+    color:red;
+    font-weight:bold;
+}
+
+.unanswered{
+    color:orange;
+    font-weight:bold;
+}
+
+.correct-answer{
+    background:#d4edda;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+.disabled-option{
+    pointer-events:none;
+    opacity:0.6;
+}
+
+.disabled-btn{
+    opacity:0.6;
+    cursor:not-allowed;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Bank Exam MCQ Quiz</h1>
+
+<!-- ========================= -->
+<!-- TIMER -->
+<!-- ========================= -->
+
+<div id="timer-container">
+
+    <div id="timer">
+        Time Left: 20:00
+    </div>
+
+    <div class="timer-buttons">
+
+        <button id="pauseBtn" onclick="pauseTimer()">
+            Pause
+        </button>
+
+        <button id="resumeBtn" onclick="resumeTimer()" disabled>
+            Resume
+        </button>
+
+    </div>
+
+</div>
+
+<div id="quiz"></div>
+
+<button class="submit-btn" onclick="submitQuiz()">
+Submit Quiz
+</button>
+
+</div>
+
+<script>
+
+// ===============================
+// QUESTIONS AREA
+// ===============================
+
+const questions = [
+
+{q:"India hosted the BRICS Meeting of National Statistical Offices in Lucknow, Uttar Pradesh (UP), on August 3–4, 2026, under the theme “Quality Statistics as a Driver of Change”. Which of the following correctly identifies the venue state and the theme of the meeting?", options:["Madhya Pradesh – Quality Statistics as a Driver of Change","Uttar Pradesh – Statistics for Sustainable Development","Maharashtra – Quality Data as a Driver of Change","Uttar Pradesh – Quality Statistics as a Driver of Change"], answer:3},
+
+{q:"The BRICS Chamber of Commerce & Industry (BRICS CCI), a non-profit organisation established in 2012 to promote trade, commerce, investment and business cooperation among BRICS countries, celebrated which anniversary of its foundation day in 2026?", options:["13th Foundation Day","15th Foundation Day","14th Foundation Day","12th Foundation Day"], answer:2},
+
+{q:"According to the given details, which BRICS-related meeting was the 3rd meeting and was held in Bhopal, Madhya Pradesh (MP)?", options:["BRICS Culture Working Group (CWG) Meeting","BRICS Expert Network on Asset Recovery Meeting","BRICS Meeting of National Statistical Offices","BRICS Anti-Corruption Working Group (ACWG) Meeting"], answer:0},
+
+{q:"The Centre for Development of Advanced Computing (C-DAC) and the Geological Survey of India (GSI) signed an Umbrella Memorandum of Understanding (MoU) at Electronics Niketan, New Delhi. What was the primary purpose of this collaboration?", options:["To develop India's first private-sector railwheel manufacturing platform","To strengthen geoscience, mineral exploration and disaster management using advanced technologies","To promote international trade and investment among BRICS countries","To establish a national network of agricultural universities for climate-resilient farming"], answer:1},
+
+{q:"The Umbrella MoU between the Centre for Development of Advanced Computing (C-DAC) and Geological Survey of India (GSI) combines C-DAC's High-Performance Computing (HPC) capabilities with GSI's geological expertise. Which of the following correctly identifies C-DAC's headquarters?", options:["New Delhi, Delhi","Hyderabad, Telangana","Kolkata, West Bengal","Pune, Maharashtra"], answer:3},
+
+{q:"IIT Hyderabad and Crimson Energy Experts India Private Limited launched ANUGYAN, described as India's first industry–academia programme in nuclear technology. What does ANUGYAN stand for in the given programme?", options:["Nuclear Training and Technology Advancement Programme","National Technology Orientation Programme","Nuclear Technology Orientation Programme (NTOP)","National Training Programme for Atomic and Nuclear Technology"], answer:2},
+
+{q:"ANUGYAN, the Nuclear Technology Orientation Programme (NTOP) launched by IIT Hyderabad and Crimson Energy Experts India Private Limited, is a three-month programme intended to bridge the talent gap in the nuclear sector. What expansion in nuclear power capacity is the programme intended to support?", options:["8.8 GW to 50 GW by 2035","20 GW to 100 GW by 2040","10 GW to 75 GW by 2047","8.8 GW to 100 GW by 2047"], answer:3},
+
+{q:"The Indian Council of Agricultural Research (ICAR) developed India's first fully annotated Telomere-to-Telomere (T2T) reference genome of which pigeonpea variety?", options:["Pusa 9","ICPL 87","Asha","Arhar"], answer:2},
+
+{q:"The Indian Council of Agricultural Research (ICAR) developed India's first fully annotated T2T reference genome of pigeonpea variety Asha to accelerate climate-resilient, high-yielding and nutritionally enriched varieties. What does T2T stand for?", options:["Telomere-to-Telomere","Tissue-to-Tissue","Transcription-to-Translation","Terminal-to-Terminal"], answer:0},
+
+{q:"The genome development of pigeonpea variety Asha by the Indian Council of Agricultural Research (ICAR) supports the Government of India's Mission for Aatmanirbharta in Pulses for 2025–26 to 2030–31. What production target is associated with this mission according to the given details?", options:["40 million tonnes by 2030–31","35 million tonnes by 2028–29","35 million tonnes by 2030–31","30 million tonnes by 2030–31"], answer:2},
+
+{q:"The Centre for Development of Advanced Computing (C-DAC) signed an Umbrella Memorandum of Understanding (MoU) with the Geological Survey of India (GSI) to strengthen geoscience, mineral exploration and disaster management. Who signed the MoU on behalf of C-DAC?", options:["Rajit Punhani","E. Magesh","Pawan Kumar Goenka","Pradeep Singh"], answer:1},
+
+{q:"Air India and Azerbaijan Airlines (AZAL), part of AZCON Holding, entered into a codeshare partnership to improve connectivity between India and Azerbaijan. Who represented Air India as its Chief Commercial Officer (CCO) during the signing?", options:["J. R. D. Tata","Ratan Tata","Jamil Manizade","Nipun Aggarwal"], answer:3},
+
+{q:"Jupiter Wagons Limited (JWL) partnered with Italy's Lucchini RS Holding S.p.A. and SIMEST to establish India's first fully integrated private-sector railwheel manufacturing platform. Which company will manufacture the railwheels under this platform?", options:["Lucchini India Railwheel Private Limited","Tatravagonka Railwheel Factory Private Limited (JTRWF)","Indian Rail Wheel Corporation Limited","Jupiter Wagons Rail Manufacturing Limited"], answer:1},
+
+{q:"Lucchini RS Holding S.p.A. and SIMEST will acquire a combined 25% stake in Tatravagonka Railwheel Factory Private Limited (JTRWF), as part of the railwheel manufacturing platform with Jupiter Wagons Limited (JWL). What is the individual stake structure of Lucchini RS and SIMEST?", options:["Lucchini RS – 20%; SIMEST – 5%","Lucchini RS – 12.5%; SIMEST – 12.5%","Lucchini RS – 15%; SIMEST – 10%","Lucchini RS – 10%; SIMEST – 15%"], answer:2},
+
+{q:"The partnership involving Jupiter Wagons Limited (JWL), Lucchini RS Holding S.p.A. and SIMEST for India's first fully integrated private-sector railwheel manufacturing platform involves an investment of EUR 28 million. What is the approximate rupee value given in the details?", options:["₹407 crore","₹307 crore","₹507 crore","₹207 crore"], answer:1},
+
+{q:"Which two organisations secured perpetual and expanded perpetual Authorised Dealer Category II (AD II) licences from the Reserve Bank of India (RBI) under the updated Foreign Exchange Management Act (FEMA) 2026 regulations, allowing them to scale cross-border payment operations, family remittances and non-trade transactions?", options:["GlobalPay and KUFOS","Air India and Azerbaijan Airlines","Niyo Forex and GlobalPay","Niyo Forex and SEBI"], answer:2},
+
+{q:"According to the given details, Niyo Forex, operating through Kanji Forex Private Limited, can use its perpetual Authorised Dealer Category II (AD II) licence from the Reserve Bank of India (RBI) to expand which of the following without requiring additional approval?", options:["Its domestic banking network","Its securities trading platform","Its sovereign lending operations","Its branch network"], answer:3},
+
+{q:"Which organisation received the perpetual and expanded perpetual Authorised Dealer Category II (AD II) licence along with Niyo Forex, according to the given details?", options:["WSFx Global Pay Limited (GlobalPay)","Azerbaijan Airlines (AZAL)","Air India Limited","Kanji Forex Private Limited"], answer:0},
+
+{q:"Air India and Azerbaijan Airlines (AZAL), part of AZCON Holding, signed a codeshare partnership to enhance connectivity between which two countries?", options:["India and Kazakhstan","India and Azerbaijan","India and Uzbekistan","India and Armenia"], answer:1},
+
+{q:"Under the codeshare partnership between Air India and Azerbaijan Airlines (AZAL), which airline will place its ‘AI’ designator code on Azerbaijan Airlines flights so that passengers can book the travel through its network?", options:["AZCON Holding","Azerbaijan Airlines","Tata Sons","Air India"], answer:3},
+
+{q:"Who signed the Air India–Azerbaijan Airlines codeshare partnership as the respective Chief Commercial Officers (CCOs) of the two airlines?", options:["Prasanta Mahapatra and Jamil Manizade","Nipun Aggarwal and Jamil Manizade","Nipun Aggarwal and J. R. D. Tata","Jamil Manizade and Prasanta Mahapatra"], answer:1},
+
+{q:"Prasanta Mahapatra assumed charge as Executive Director (ED) of the Securities and Exchange Board of India (SEBI). Which two divisions were assigned to him according to the given details?", options:["Corporation Finance Department and Banking Regulation Department","Market Regulation Department and Foreign Exchange Department","Foreign Exchange Department and Recovery and Refund Department","Corporation Finance Investigation Department and Recovery and Refund Department"], answer:3},
+
+{q:"Jupiter Wagons Limited (JWL), which partnered with Italy's Lucchini RS Holding S.p.A. and SIMEST to establish an integrated private-sector railwheel manufacturing platform, has its registered office in which city?", options:["Mumbai","New Delhi","Jabalpur","Kolkata"], answer:2},
+
+{q:"Before being appointed Executive Director (ED) of the Securities and Exchange Board of India (SEBI), what position did Prasanta Mahapatra hold in SEBI according to the given details?", options:["Chief General Manager (CGM)","Chief Commercial Officer (CCO)","Deputy General Manager (DGM)","Additional Director General (ADG)"], answer:0},
+
+{q:"The new seahorse species ‘Hippocampus amandavincentae’, identified by Kerala University of Fisheries and Ocean Studies (KUFOS), was described as the fifth recorded seahorse species from which coast?", options:["Andhra Pradesh coast","Kerala coast","Tamil Nadu coast","Karnataka coast"], answer:1},
+
+{q:"The newly identified seahorse species ‘Hippocampus amandavincentae’ was named in honour of which internationally renowned marine biologist?", options:["Amanda Vincent","J. R. D. Tata","Dnyandeo Yashwantrao Patil","Prasanta Mahapatra"], answer:0},
+
+{q:"According to the given details, the identification of ‘Hippocampus amandavincentae’ involved Tuticorin Fisheries Harbour in Tamil Nadu and surveys conducted off which location in Kerala?", options:["Kollam","Alappuzha","Anchuthengu","Kochi"], answer:2},
+
+{q:"Which institution identified the new seahorse species ‘Hippocampus amandavincentae’, with the findings subsequently published in the scientific journal Zootaxa?", options:["Geological Survey of India (GSI)","Indian Council of Agricultural Research (ICAR)","National Institute of Ocean Technology (NIOT)","Kerala University of Fisheries and Ocean Studies (KUFOS)"], answer:3},
+
+{q:"Dr. Dnyandeo Yashwantrao (D. Y.) Patil, former Governor of Tripura and Bihar and a renowned educationist, was popularly known by which combination of names?", options:["Gurudev and Shikshanmaharshi","Dada and Shikshanmaharshi","Dada and Loknayak","Shikshanmaharshi and Deshratna"], answer:1},
+
+{q:"Dr. Dnyandeo Yashwantrao (D. Y.) Patil, who passed away at the age of 90, received the Padma Shri in 1991 and had founded the D. Y. Patil Group in 1983. What scale did the group grow to according to the given details?", options:["Over 200 educational institutions, 10 universities and national hospitals","Over 182 educational institutions, 9 universities and research institutions","Over 150 educational institutions, 5 universities and premier healthcare systems","Over 182 educational institutions, 7 universities and premier healthcare systems"], answer:3},
+
+{q:"When is Hiroshima Day observed annually to commemorate the victims of the atomic bombing of Hiroshima, Japan, during World War II (WW2) in 1945?", options:["15 August","9 August","4 August","6 August"], answer:3},
+
+{q:"Which location serves as the memorial site associated with Hiroshima Day, commemorating the victims of the 1945 atomic bombing of Hiroshima, Japan?", options:["Atomic Bomb Dome, Nagasaki Peace Park","Genbaku Dome, Hiroshima Peace Memorial Park","Hiroshima Memorial Hall, Tokyo Peace Park","Hiroshima Peace Museum, Nagasaki Memorial Park"], answer:1},
+
+{q:"Hiroshima Day was first observed on 6 August 1947, two years after the atomic bombing of Hiroshima during World War II (WW2). Which country carried out the atomic bombing according to the given details?", options:["Japan","United States of America (USA)","Soviet Union (USSR)","United Kingdom (UK)"], answer:1},
+
+{q:"International Clouded Leopard Day is observed annually on 4 August to raise awareness about the conservation of one of the world’s most elusive wild cat species. When was this observance first held?", options:["6 August 2018","4 August 2019","4 August 2018","6 August 2019"], answer:2},
+
+{q:"Where was International Clouded Leopard Day first observed in 2018, according to the given details?", options:["Hiroshima Peace Memorial Park, Japan","Howletts Wildlife Sanctuary, United States of America (USA)","London Zoo, United Kingdom (UK)","Howletts Wild Animal Park, United Kingdom (UK)"], answer:3},
+];
+
+
+
+// ===============================
+// VARIABLES
+// ===============================
+
+let userAnswers = new Array(questions.length).fill(null);
+
+let markedForReview = new Array(questions.length).fill(false);
+
+let submitted = false;
+
+// ===============================
+// LOAD QUIZ
+// ===============================
+
+function loadQuiz(){
+
+    const quizDiv = document.getElementById("quiz");
+
+    questions.forEach((question,index)=>{
+
+        const qDiv = document.createElement("div");
+
+        qDiv.classList.add("question");
+
+        qDiv.id = `question_${index}`;
+
+        qDiv.innerHTML = `
+        <h3>Q${index+1}. ${question.q}</h3>
+        `;
+
+        question.options.forEach((option,optIndex)=>{
+
+            const opt = document.createElement("div");
+
+            opt.classList.add("option");
+
+            opt.innerText = option;
+
+            opt.onclick = ()=>selectOption(index,optIndex,opt);
+
+            opt.id = `q${index}_opt${optIndex}`;
+
+            qDiv.appendChild(opt);
+
+        });
+
+        // MARK BUTTON
+
+        const markBtn = document.createElement("button");
+
+        markBtn.innerText = "Mark For Review";
+
+        markBtn.classList.add("mark-btn");
+
+        markBtn.onclick = ()=>toggleMark(index,markBtn);
+
+        qDiv.appendChild(markBtn);
+
+        // CLEAR BUTTON
+
+        const clearBtn = document.createElement("button");
+
+        clearBtn.innerText = "Clear";
+
+        clearBtn.classList.add("clear-btn");
+
+        clearBtn.onclick = ()=>clearAnswer(index);
+
+        qDiv.appendChild(clearBtn);
+
+        quizDiv.appendChild(qDiv);
+
+    });
+
+}
+
+// ===============================
+// SELECT OPTION
+// ===============================
+
+function selectOption(qIndex,optIndex,element){
+
+    if(submitted) return;
+
+    userAnswers[qIndex] = optIndex;
+
+    const options = document.querySelectorAll(`[id^="q${qIndex}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+}
+
+// ===============================
+// MARK FOR REVIEW
+// ===============================
+
+function toggleMark(index,button){
+
+    markedForReview[index] = !markedForReview[index];
+
+    const questionBox = document.getElementById(`question_${index}`);
+
+    if(markedForReview[index]){
+
+        button.classList.add("marked");
+
+        button.innerText = "Marked For Review";
+
+        questionBox.classList.add("review-marked");
+
+    }else{
+
+        button.classList.remove("marked");
+
+        button.innerText = "Mark For Review";
+
+        questionBox.classList.remove("review-marked");
+
+    }
+
+}
+
+// ===============================
+// CLEAR ANSWER
+// ===============================
+
+function clearAnswer(index){
+
+    if(submitted) return;
+
+    userAnswers[index] = null;
+
+    const options = document.querySelectorAll(`[id^="q${index}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+}
+
+// ===============================
+// SUBMIT QUIZ
+// ===============================
+
+function submitQuiz(){
+
+    if(submitted) return;
+
+    submitted = true;
+
+    clearInterval(timer);
+
+    let score = 0;
+
+    let correctCount = 0;
+    let wrongCount = 0;
+    let unansweredCount = 0;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        if(userAns === null){
+
+            unansweredCount++;
+
+        }
+        else if(userAns === question.answer){
+
+            score += 1;
+            correctCount++;
+
+        }
+        else{
+
+            score -= 0.25;
+            wrongCount++;
+
+        }
+
+    });
+
+    let attempted = correctCount + wrongCount;
+
+    let accuracy = attempted > 0
+    ? ((correctCount/attempted)*100).toFixed(2)
+    : 0;
+
+    document.body.innerHTML = `
+
+    <div class="container">
+
+        <div class="result-box">
+
+            <h1>Quiz Submitted ✅</h1>
+
+            <h2>Total Score: ${score.toFixed(2)}</h2>
+
+            <h3>Correct Answers: ${correctCount}</h3>
+
+            <h3>Wrong Answers: ${wrongCount}</h3>
+
+            <h3>Unanswered Questions: ${unansweredCount}</h3>
+
+            <h3>Accuracy: ${accuracy}%</h3>
+
+            <button class="review-btn" onclick="reviewAnswers()">
+            Review Answers
+            </button>
+
+            <div id="reviewSection"></div>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+// ===============================
+// REVIEW ANSWERS
+// ===============================
+
+function reviewAnswers(){
+
+    const reviewSection = document.getElementById("reviewSection");
+
+    let html = `<h1 style="margin-top:40px;">Review Section</h1>`;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        let status = "";
+        let marks = "";
+
+        if(userAns === null){
+
+            status = `<span class="unanswered">Unanswered</span>`;
+            marks = `0 Marks`;
+
+        }
+        else if(userAns === question.answer){
+
+            status = `<span class="correct">Correct ✅</span>`;
+            marks = `+1 Mark`;
+
+        }
+        else{
+
+            status = `<span class="wrong">Wrong ❌</span>`;
+            marks = `-0.25 Mark`;
+
+        }
+
+        html += `
+
+        <div class="review-question">
+
+            <h3>Q${index+1}. ${question.q}</h3>
+
+            <p>${status}</p>
+
+            <p><b>Marks:</b> ${marks}</p>
+
+            <p>
+            <b>Your Answer:</b>
+            ${
+                userAns === null
+                ? "Not Attempted"
+                : question.options[userAns]
+            }
+            </p>
+
+            <div class="correct-answer">
+            <b>Correct Answer:</b>
+            ${question.options[question.answer]}
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    reviewSection.innerHTML = html;
+
+}
+
+// ===============================
+// TIMER
+// ===============================
+
+let time = 900;
+
+let timer;
+
+let isPaused = false;
+
+function startTimer(){
+
+    timer = setInterval(()=>{
+
+        if(!isPaused){
+
+            let minutes = Math.floor(time/60);
+
+            let seconds = time%60;
+
+            document.getElementById("timer").innerText =
+            `Time Left: ${minutes}:${seconds < 10 ? '0'+seconds : seconds}`;
+
+            time--;
+
+            if(time < 0){
+
+                clearInterval(timer);
+
+                alert("Time is up! Quiz auto-submitted.");
+
+                submitQuiz();
+
+            }
+
+        }
+
+    },1000);
+
+}
+
+// ===============================
+// PAUSE TIMER
+// ===============================
+
+function pauseTimer(){
+
+    if(submitted) return;
+
+    isPaused = true;
+
+    document.getElementById("pauseBtn").disabled = true;
+
+    document.getElementById("resumeBtn").disabled = false;
+
+    // Disable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.add("disabled-option");
+    });
+
+    // Disable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = true;
+        btn.classList.add("disabled-btn");
+    });
+
+}
+// ===============================
+// RESUME TIMER
+// ===============================
+
+function resumeTimer(){
+
+    if(submitted) return;
+
+    isPaused = false;
+
+    document.getElementById("pauseBtn").disabled = false;
+
+    document.getElementById("resumeBtn").disabled = true;
+
+    // Enable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.remove("disabled-option");
+    });
+
+    // Enable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = false;
+        btn.classList.remove("disabled-btn");
+    });
+
+}
+// ===============================
+
+loadQuiz();
+
+startTimer();
+
+</script>
+
+</body>
+</html>
